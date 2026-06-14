@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afaan Oromoo Multiple Choice Examination - Interactive Workbook</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(241, 245, 249, 1);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(203, 213, 225, 1);
+            border-radius: 4px;
+        }
+        .custom-scrollbar-dark::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 1);
+        }
+        .custom-scrollbar-dark::-webkit-scrollbar-thumb {
+            background: rgba(71, 85, 105, 1);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-emerald-600 text-white p-2 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-600/20">
+                    <i class="fa-solid fa-book-open text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-slate-800">Afaan Oromoo Workbook</h1>
+                    <p class="text-xs text-slate-500 font-medium hidden sm:block">Interactive Multi-Choice Comprehensive Assessment</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <!-- Narrator Settings -->
+                <button id="narrator-toggle-btn" onclick="toggleNarratorPanel()" class="flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-sm transition-all">
+                    <i class="fa-solid fa-volume-high text-emerald-600 animate-pulse"></i>
+                    <span class="font-semibold hidden md:inline">Golden British Accent</span>
+                </button>
+                
+                <!-- Dynamic Timer Placement -->
+                <div id="timer-container" class="hidden">
+                    <div id="timer" class="text-sm font-black bg-rose-50 border border-rose-200 text-rose-600 px-4 py-1.5 rounded-lg flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-clock animate-spin" style="animation-duration: 3s"></i>
+                        <span>Time Left: 60:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6">
+        
+        <!-- Narrator Control Quick Panel -->
+        <div id="narrator-panel" class="hidden fixed bottom-6 right-6 z-50 bg-white border border-slate-200 rounded-2xl shadow-2xl p-4 max-w-sm w-full animate-fade-in transition-all">
+            <div class="flex justify-between items-center mb-3">
+                <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-user-tie text-emerald-600"></i> British Narrator Settings
+                </h4>
+                <button onclick="toggleNarratorPanel()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Adjust voice settings for the read-aloud system. Uses native British pronunciation capabilities.</p>
+            <div class="space-y-2">
+                <div>
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Narrator Speed</label>
+                    <input type="range" id="narrator-speed" min="0.6" max="1.4" step="0.1" value="0.9" class="w-full accent-emerald-600 h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Voice Profile</label>
+                    <select id="narrator-voice" class="w-full bg-slate-50 border border-slate-200 rounded-lg text-xs py-1.5 px-2 text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                        <option value="en-GB">Detecting British Accent...</option>
+                    </select>
+                </div>
+                <button onclick="testNarratorSpeech()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-1.5 rounded-lg text-xs transition-colors">
+                    Test British Speech
+                </button>
+            </div>
+        </div>
+
+        <!-- STAGE 1: Student Information Entry -->
+        <div id="landing-stage" class="w-full max-w-2xl mx-auto bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-100 flex flex-col justify-center my-auto transition-all">
+            <div class="text-center mb-8">
+                <span class="bg-emerald-50 text-emerald-700 font-extrabold text-xs tracking-widest uppercase px-3.5 py-1.5 rounded-full inline-block mb-3">
+                    Afaan Oromoo Workbook Assessment
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">Begin Your Interactive Assessment</h2>
+                <p class="text-slate-500 text-sm mt-2 max-w-md mx-auto">This diagnostic features parallel Amharic translations, instant visual feedback, auto-grading, and progress submission features.</p>
+            </div>
+
+            <form onsubmit="startWorkbookQuiz(event)" class="space-y-5">
+                <div>
+                    <label for="student-name" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Full Name / ሙሉ ስም</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <input type="text" id="student-name" required placeholder="Enter your full name" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all placeholder:text-slate-400">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="student-id" class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Student ID Number / የተማሪ መለያ ቁጥር</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <input type="text" id="student-id" required placeholder="Enter student ID" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-sm transition-all placeholder:text-slate-400">
+                    </div>
+                </div>
+
+                <!-- Features Highlight -->
+                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="flex gap-3 items-start">
+                        <div class="text-emerald-600 mt-1"><i class="fa-solid fa-circle-check text-base"></i></div>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-800">Auto-Grading Feedback</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Explains correct and incorrect questions immediately.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 items-start">
+                        <div class="text-emerald-600 mt-1"><i class="fa-solid fa-clock text-base"></i></div>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-800">60-Minute Allocation</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Automated timer forces secure lock screen on expiry.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 group mt-2 text-sm">
+                    Let's Begin The Examination
+                    <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- STAGE 2: Interactive Assessment Area (Hidden Initially) -->
+        <div id="quiz-stage" class="hidden w-full flex flex-col lg:flex-row gap-6">
+            
+            <!-- Sidebar: All 70 Questions Navigation -->
+            <aside class="w-full lg:w-80 shrink-0 flex flex-col bg-white border border-slate-200 rounded-3xl p-5 shadow-sm max-h-[calc(100vh-140px)] sticky lg:top-24">
+                <div class="mb-4">
+                    <h3 class="font-black text-slate-800 tracking-tight text-base">Assessment Map</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Monitor and navigate across 70 topics</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-2 mb-4">
+                    <div class="bg-slate-50 rounded-xl p-2 text-center border border-slate-100">
+                        <div id="answered-counter" class="text-sm font-bold text-emerald-600">0/70</div>
+                        <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Answered</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-2 text-center border border-slate-100">
+                        <div id="skipped-counter" class="text-sm font-bold text-amber-500">0/70</div>
+                        <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Skipped</div>
+                    </div>
+                </div>
+
+                <div class="overflow-y-auto flex-grow pr-2 custom-scrollbar space-y-4" id="exercise-sections-nav">
+                    <!-- Nav items grouped by Exercise will be dynamically injected here -->
+                </div>
+            </aside>
+
+            <!-- Active Question Panel -->
+            <section class="flex-grow flex flex-col gap-5">
+                
+                <!-- Category Banner -->
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-3xl p-6 shadow-md shadow-emerald-600/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span id="question-exercise-title" class="text-[10px] font-bold tracking-widest uppercase bg-white/20 px-3 py-1 rounded-full">Exercise Category</span>
+                        <h2 id="question-exercise-subtitle" class="text-lg md:text-xl font-extrabold tracking-tight mt-2.5">Grammar - Singular vs Plural</h2>
+                    </div>
+                    <div class="flex items-center gap-2 self-start md:self-auto">
+                        <button onclick="readActiveQuestion()" class="bg-white/10 hover:bg-white/20 text-white p-3 rounded-2xl transition-all flex items-center gap-2 text-xs font-bold" title="Read Aloud with British Accent">
+                            <i class="fa-solid fa-volume-high text-base"></i>
+                            <span>Read Aloud</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Card -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm relative overflow-hidden flex-grow flex flex-col">
+                    
+                    <!-- Question Header & Counter -->
+                    <div class="flex justify-between items-center mb-6">
+                        <span id="question-indicator" class="bg-emerald-50 text-emerald-700 font-extrabold text-xs px-3.5 py-1.5 rounded-full">Question 1 of 70</span>
+                        <div class="flex items-center gap-1 text-xs font-bold text-slate-400" id="question-difficulty">
+                            <span class="text-amber-500"><i class="fa-solid fa-star"></i></span> Standard Diagnostic
+                        </div>
+                    </div>
+
+                    <!-- Question Text (Afaan Oromoo & Amharic) -->
+                    <div class="mb-6">
+                        <h3 id="question-text-oromoo" class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            Barsiisaa: Nagaa ______ Obsee?
+                        </h3>
+                        <p id="question-text-amharic" class="text-sm text-slate-400 mt-2 italic font-medium">
+                            መምህር፡ ደህና ______፣ ኦብሴ?
+                        </p>
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div id="options-container" class="grid grid-cols-1 gap-3.5 mb-6">
+                        <!-- Options generated dynamically -->
+                    </div>
+
+                    <!-- Detailed Explanation Panel (Hidden by default, shown on select) -->
+                    <div id="explanation-container" class="hidden bg-slate-50 border border-slate-100 rounded-2xl p-5 mb-6 animate-fade-in">
+                        <div class="flex items-start gap-3">
+                            <div id="explanation-icon" class="text-xl mt-0.5"></div>
+                            <div class="space-y-3 flex-grow">
+                                <h4 id="explanation-title" class="font-bold text-sm">Instant Educational Insights</h4>
+                                <div>
+                                    <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase block mb-0.5">English Explanation</span>
+                                    <p id="explanation-en" class="text-xs text-slate-600 leading-relaxed"></p>
+                                </div>
+                                <div class="border-t border-slate-200/50 pt-2.5">
+                                    <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase block mb-0.5">የአማርኛ ማብራሪያ</span>
+                                    <p id="explanation-am" class="text-xs text-slate-600 leading-relaxed font-normal"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Footer Controls -->
+                    <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-auto border-t border-slate-100 pt-6">
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <button onclick="navigateQuestion(-1)" id="back-btn" class="flex-1 sm:flex-none border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold py-2.5 px-5 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-arrow-left"></i> Back
+                            </button>
+                            <button onclick="skipQuestion()" id="skip-btn" class="flex-1 sm:flex-none border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold py-2.5 px-5 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5">
+                                Skip <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                            <button onclick="navigateQuestion(1)" id="next-btn" class="w-full sm:w-auto bg-slate-800 hover:bg-slate-950 text-white font-bold py-2.5 px-5 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5">
+                                Next <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="triggerSubmitConfirmation()" id="submit-exam-btn" class="hidden w-full sm:w-auto bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 px-5 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5">
+                                Finish & Submit <i class="fa-solid fa-square-poll-vertical"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- STAGE 3: Dashboard & Final Teacher Notification Grid (Hidden Initially) -->
+        <div id="results-stage" class="hidden w-full flex flex-col gap-6">
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="space-y-2">
+                    <span class="bg-rose-50 text-rose-700 font-extrabold text-xs tracking-widest uppercase px-3.5 py-1.5 rounded-full inline-block">
+                        Assessment Successfully Terminated
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight">Personal Examination Scorecard</h2>
+                    <p class="text-slate-500 text-sm max-w-lg">All responses have been parsed, graded, and formatted. You can now transmit results to the designated institutional address.</p>
+                </div>
+                
+                <!-- Email Transmit CTA Card -->
+                <div class="bg-emerald-50 border border-emerald-100 p-5 rounded-2xl flex flex-col gap-3.5 max-w-sm w-full shrink-0">
+                    <h4 class="font-bold text-emerald-800 text-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-envelope-circle-check"></i> Email Performance Directly
+                    </h4>
+                    <p class="text-xs text-emerald-700">Send an official transcript including duration, answers, and metrics to your educator.</p>
+                    <button onclick="sendExamsScoreEmail()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition-colors flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20">
+                        <i class="fa-solid fa-paper-plane"></i> Send to: mesayferedegn2@gmail.com
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Score Breakdown -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col justify-center text-center relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 text-slate-50 text-9xl font-black select-none pointer-events-none">A</div>
+                    <div class="mx-auto bg-emerald-50 text-emerald-600 w-16 h-16 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div id="result-score-percent" class="text-4xl sm:text-5xl font-black tracking-tight text-slate-800">0%</div>
+                    <div class="text-slate-400 text-xs font-bold uppercase tracking-wider mt-1">Accuracy Grade</div>
+                    <div id="result-raw-score" class="text-sm font-bold text-slate-600 mt-2">Parsed 0 of 70 correct</div>
+                </div>
+
+                <!-- Dynamic Duration Panel -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col justify-center text-center relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 text-slate-50 text-9xl font-black select-none pointer-events-none">T</div>
+                    <div class="mx-auto bg-amber-50 text-amber-600 w-16 h-16 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <div id="result-time-taken" class="text-4xl sm:text-5xl font-black tracking-tight text-slate-800">0m 0s</div>
+                    <div class="text-slate-400 text-xs font-bold uppercase tracking-wider mt-1">Total Time Expended</div>
+                    <div class="text-sm font-bold text-slate-600 mt-2">60:00 limit parsed</div>
+                </div>
+
+                <!-- Identity Metrics Panel -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col justify-center text-left relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 text-slate-50 text-9xl font-black select-none pointer-events-none">ID</div>
+                    <h3 class="font-extrabold text-slate-800 text-lg mb-3">Identity Dossier</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between pb-2 border-b border-slate-100">
+                            <span class="text-slate-400">Student Name:</span>
+                            <span id="result-student-name" class="font-bold text-slate-700">-</span>
+                        </div>
+                        <div class="flex justify-between pb-2 border-b border-slate-100">
+                            <span class="text-slate-400">ID Number:</span>
+                            <span id="result-student-id" class="font-bold text-slate-700">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Total Unresolved:</span>
+                            <span id="result-skipped-count" class="font-bold text-slate-700">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exhaustive Performance Review Directory -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="font-black text-slate-800 text-lg tracking-tight">Question-by-Question Diagnostic Dashboard</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Filter answers and check the correct structures below.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="filterPerformanceReview('all')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold active">All</button>
+                        <button onclick="filterPerformanceReview('correct')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-lg text-xs font-bold">Correct</button>
+                        <button onclick="filterPerformanceReview('incorrect')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-1.5 rounded-lg text-xs font-bold">Incorrect/Skipped</button>
+                    </div>
+                </div>
+
+                <div class="space-y-4 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar" id="performance-directory-container">
+                    <!-- Cards will be populated dynamically -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Attribution -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500 font-medium">
+            <div>&copy; 2026 Afaan Oromoo Workbook Assessment Project. All Rights Reserved.</div>
+            <div class="flex items-center gap-2 text-slate-400">
+                <span>Designed for Modern Adaptive Workflows</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Submit Confirmation Modal Overlay -->
+    <div id="submit-confirm-modal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-200 max-w-md w-full rounded-3xl p-6 shadow-2xl animate-scale-in">
+            <div class="mx-auto bg-rose-50 text-rose-600 w-12 h-12 rounded-full flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+            <h3 class="text-center font-bold text-slate-800 text-lg">Are you ready to submit your exam?</h3>
+            <p class="text-center text-xs text-slate-400 mt-2">You still have unresolved skipped questions. Submitting will end the timer and grade the completed entries immediately.</p>
+            <div class="flex gap-3 mt-6">
+                <button onclick="dismissSubmitModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs transition-colors">
+                    Review Questions
+                </button>
+                <button onclick="submitExamination()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl text-xs transition-colors shadow-lg shadow-rose-600/20">
+                    Yes, Submit Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT SECTION: Full Questionnaire Data & Execution Logic -->
+    <script>
+        // Full DB of all 70 Questions, Options, Keys and Explanations
+        const rawQuestionData = [
+            // Exercise 1: Conversation & Greetings (1 - 5)
+            {
+                id: 1,
+                exercise: "Exercise 1: Conversation & Greetings",
+                oromoo: "Barsiisaa: Nagaa ______ Obsee?",
+                amharic: "መምህር፡ ደህና ______፣ ኦብሴ?",
+                options: [
+                    { key: "A", text: "ooltee (ደህና ዋልሽ)" },
+                    { key: "B", text: "buli (እደር)" },
+                    { key: "C", text: "bulaa (እደሩ)" },
+                    { key: "D", text: "Isin (እርስዎ)" }
+                ],
+                answer: "A",
+                explain_en: "The speaker is addressing Obsee (a female name) in the daylight/daytime greeting. 'Ooltee' translates to 'how did you spend the day?' and matches the feminine and informal subject context.",
+                explain_am: "ተናጋሪው ኦብሴ የተባለችውን ሴት ቀን ላይ የሚደረግ ሰላምታ እያቀረበላት ነው። 'Ooltee' የሚለው ቃል 'እንዴት ዋልሽ' የሚል ትርጉም የሚሰጥ ሲሆን ሴት እና ነጠላ ለሆነ ሰው ሰላምታ ለመስጠት ተስማሚ ቃል ነው።"
+            },
+            {
+                id: 2,
+                exercise: "Exercise 1: Conversation & Greetings",
+                oromoo: "Obsee: Nagaa kooti. ______ nagaadhaa?",
+                amharic: "ኦብሴ፡ ደህና ነኝ። ______ ደህና ነዎት?",
+                options: [
+                    { key: "A", text: "isaanii (እነሱ)" },
+                    { key: "B", text: "Isin (እርስዎ)" },
+                    { key: "C", text: "ooltee (ደህና ዋልሽ)" },
+                    { key: "D", text: "buli (እደር)" }
+                ],
+                answer: "B",
+                explain_en: "Obsee answers in the respectful plural/formal form. 'Isin' (You, formal/plural) is used to show high respect to the teacher.",
+                explain_am: "ኦብሴ ለመምህሩ በትህትና ምላሽ እየሰጠች ነው። 'Isin' (እርስዎ) የሚለው ቃል ለአዋቂ ወይም ለመምህር የሚሰጥን ክብር እና ትህትናን ይገልፃል።"
+            },
+            {
+                id: 3,
+                exercise: "Exercise 1: Conversation & Greetings",
+                oromoo: "Barsiisaa: Maatiin kee hunduu nagaa ______ tii?",
+                amharic: "መምህር፡ ቤተሰቦችሽ ሁሉ ደህና ______?",
+                options: [
+                    { key: "A", text: "buli (እደር)" },
+                    { key: "B", text: "ooltee (ደህና ዋልሽ)" },
+                    { key: "C", text: "isaanii (እነሱ)" },
+                    { key: "D", text: "bulaa (እደሩ)" }
+                ],
+                answer: "C",
+                explain_en: "The workbook key identifies 'C' (isaanii) for this response because it contextually aligns with 'their health/safety' representing family members as a collective plural third-party ('are they safe/well').",
+                explain_am: "በመፅሐፉ ቁልፍ መሰረት 'C' (isaanii) የሚለው ቃል መልስ ሲሆን ይህም የቤተሰብ አባላትን ሁኔታ ወይም ደህንነትን 'እነሱ በሰላም ናቸው ወይ?' በሚል ሁኔታ ለመጠየቅ የሚያገለግል ተስማሚ ቃል ነው።"
+            },
+            {
+                id: 4,
+                exercise: "Exercise 1: Conversation & Greetings",
+                oromoo: "Barsiisaa: Tole, nagaan ______",
+                amharic: "መምህር፡ እሺ፣ በደህና ______",
+                options: [
+                    { key: "A", text: "ooltee (ደህና ዋልሽ)" },
+                    { key: "B", text: "buli (እደር)" },
+                    { key: "C", text: "Isin (እርስዎ)" },
+                    { key: "D", text: "isaanii (እነሱ)" }
+                ],
+                answer: "B",
+                explain_en: "The teacher concludes the conversation using the singular imperative greeting. 'Buli' translates to 'good night' or 'may you spend the night safely'.",
+                explain_am: "መምህሩ ውይይቱን በአንድ ነጠላ የሰላምታ ቃል ያጠናቅቃል። 'Buli' የሚለው ቃል 'በሰላም እደሪ' የሚል ትርጉም አለው።"
+            },
+            {
+                id: 5,
+                exercise: "Exercise 1: Conversation & Greetings",
+                oromoo: "Obsee: Tole, isinis nagaan ______",
+                amharic: "ኦብሴ፡ እሺ፣ እርስዎም በደህና ______",
+                options: [
+                    { key: "A", text: "bulaa (እደሩ)" },
+                    { key: "B", text: "buli (እደር)" },
+                    { key: "C", text: "ooltee (ደህና ዋልሽ)" },
+                    { key: "D", text: "Isin (እርስዎ)" }
+                ],
+                answer: "A",
+                explain_en: "To maintain respect towards the teacher, Obsee responds with the plural/formal command form: 'bulaa' (spend the night well / good night to you).",
+                explain_am: "ኦብሴ ለመምህሩ ያላትን ክብር ለመግለፅ 'bulaa' (በደህና ይደሩ) የሚለውን የክብር ወይም የብዙ ቃል ትጠቀማለች።"
+            },
+
+            // Exercise 2: Sentence Construction & Vocabulary (6 - 17)
+            {
+                id: 6,
+                exercise: "Exercise 2: Sentence Construction & Vocabulary",
+                oromoo: "harka (እጅ)",
+                amharic: "ትክክለኛውን ዓረፍተ-ነገር ይምረጡ፡",
+                options: [
+                    { key: "A", text: "Inni harka isaa dhiqate. (እሱ እጁን ታጠበ።)" },
+                    { key: "B", text: "Kopheen kun baay'e miidhagaa dha. (ይህ ጫማ በጣም ያምራል።)" },
+                    { key: "C", text: "Arbi dachee irra deema. (ዝሆን በምድር ላይ ይሄዳል።)" },
+                    { key: "D", text: "Somba keenya qulqulluu dha. (ሳንባችን ንጹህ ነው።)" }
+                ],
+                answer: "A",
+                explain_en: "The vocabulary term is 'harka' which means hand. Option A is the only sentence that directly integrates and uses 'harka' correctly ('He washed his hand').",
+                explain_am: "'harka' ማለት 'እጅ' ማለት ነው። አማራጭ A 'እሱ እጁን ታጠበ' በሚል ቃሉን በትክክል በዓረፍተ-ነገር ውስጥ የተጠቀመ ብቸኛ ምርጫ ነው።"
+            },
+            {
+                id: 7,
+                oromoo: "kophee (ጫማ)",
+                id: 7,
+                exercise: "Exercise 2: Sentence Construction & Vocabulary",
+                amharic: "ትክክለኛውን ዓረፍተ-ነገር ይምረጡ፡",
+                options: [
+                    { key: "A", text: "Damma mi'aawaa nyaanne. (ጣፋጭ ማር በላን።)" },
+                    { key: "B", text: "Inni kophee haaraa bite. (እሱ አዲስ ጫማ ገዛ።)" },
+                    { key: "C", text: "Marqaan ni mi'aawa. (ገንፎ ይጣፍጣል።)" },
+                    { key: "D", text: "Cabbii lafa irra jira. (በረዶ መሬት ላይ አለ።)" }
+                ],
+                answer: "B",
+                explain_en: "The vocabulary word 'kophee' translates to 'shoes'. Option B correctly employs 'kophee' to construct a meaningful sentence: 'He bought new shoes.'",
+                explain_am: "'kophee' ማለት 'ጫማ' ማለት ነው። አማራጭ B ቃሉን በትክክል በመጠቀም 'እሱ አዲስ ጫማ ገዛ' የሚል ትርጉም ያለው ዓረፍተ-ነገር ይፈጥራል።"
+            },
+            {
+                id: 8,
+                exercise: "Exercise 2: Sentence Construction & Vocabulary",
+                oromoo: "arba (ዝሆን)",
+                amharic: "ትክክለኛውን ዓረፍተ-ነገር ይምረጡ፡",
+                options: [
+                    { key: "A", text: "Jirbii irraa uffata hojjetu. (ከጥጥ ልብስ ይሠራሉ።)" },
+                    { key: "B", text: "Naachi bishaan keessa jira. (አዞ ወኃ ውስጥ ይኖራል።)" },
+                    { key: "C", text: "Arbi bineensa guddaa dha. (ዝሆን ትልቅ እንስሳ ነው።)" },
+                    { key: "D", text: "Saanduqa keessa waan jiru fidi. (ሳጥኑ ውስጥ ያለውን አምጣ።)" }
+                ],
+                answer: "C",
+                explain_en: "The word 'arba' represents an elephant. Option C accurately links 'arba' to the context of being a large wild animal.",
+                explain_am: "'arba' ማለት 'ዝሆን' ማለት ነው። አማራጭ C 'ዝሆን ትልቅ የዱር እንስሳ ነው' በሚል ትክክለኛውን የቃሉን ፍቺ ይገልፃል።"
+            },
+            {
+                id: 9,
+                exercise: "Exercise 2: Sentence Construction & Vocabulary",
+                oromoo: "marqaa (ገንፎ)",
+                amharic: "ትክክለኛውን ዓረፍተ-ነገር ይምረጡ፡",
+                options: [
+                    { key: "A", text: "Haati koo marqaa tolchite. (እናቴ ገንፎ አዘጋጀች።)" },
+                    { key: "B", text: "Dhaamni qorrii dha. (ቅዝቃዜው ብርድ ነው።)" },
+                    { key: "C", text: "Inni gurbaa furdaa dha. (እሱ ወፍራም ወንድ ልጅ ነው።)" },
+                    { key: "D", text: "Somba nyaachun dhowwamaa dha. (ሳንባ መብላት የተከለከለ ነው።)" }
+                ],
+                answer: "A",
+                explain_en: "The word 'marqaa' represents traditional porridge. Option A describes a domestic culinary event involving porridge preparation: 'My mother prepared porridge.'",
+                explain_am: "'marqaa' ማለት 'ገንፎ' ማለት ነው። አማራጭ A 'እናቴ ገንፎ አዘጋጀች' በሚል ገንፎን ከቤት ውስጥ ዝግጅት ጋር በማያያዝ ትክክለኛ አጠቃቀም ያሳያል።"
+            },
+            {
+                id: 10,
+                exercise: "Exercise 2: Sentence Construction & Vocabulary",
+                oromoo: "naacha (አዞ)",
+                amharic: "ትክክለኛውን ዓረፍተ-ነገር ይምረጡ፡",
+                options: [
+                    { key: "A", text: "Harka kee dhiqadhu. (እጅህን ታጠብ።)" },
+                    { key: "B", text: "Naachi nama nyaata. (አዞ ሰውን ይበላል።)" },
+                    { key: "C", text: "Cabbii qorraa dha. (በረዶ ቀዝቃዛ ነው።)" },
+                    { key: "D", text: "Jirbiin adii dha. (ጥጥ ነጭ ነው።)" }
+                ],
+                answer: "B",
+                explain_en: "'Naacha' is the Oromo term for a crocodile. Option B indicates a predatory trait of crocodiles: 'The crocodile eats humans.'",
+                explain_am: "'naacha' ማለት 'አዞ' ማለት ነው። አማራጭ B 'አዞ ሰውን ይበላል' በሚል የቃሉን ባህሪ የሚያሳይ ዓረፍተ-ነገር በትክክል ያቀርባል።"
+            },
+            {
+                id: 11,
+                exercise: "Exercise 2: Sentence Construction & Vocabulary",
+                oromoo: "jirbii (ጥጥ)",
+                amharic: "ትክክለኛውን ዓረፍተ-ነገር ይምረጡ፡",
+                options: [
+                    { key: "A", text: "Saanduqa sana bani. (ያንን ሳጥን ክፈት።)" },
+                    { key: "B", text: "Inni nama furdaa dha. (እሱ ወፍራም ሰው ነው።)" },
+                    { key: "C", text: "Jirbii irraa fo'u. (ከጥጥ ይፈትላሉ።)" },
+                    { key: "D", text: "Damma mi'aawaa fidanii. (ጣፋጭ ማር አመጡ።)" }
+                ],
+                answer: "C",
+                explain_en: "The term 'jirbii' means cotton. Option C represents spinning thread from cotton raw materials: 'They spin thread from cotton.'",
+                explain_am: "'jirbii' ማለት 'ጥጥ' ማለት ነው። አማራጭ C 'ከጥጥ ይፈትላሉ' በሚል የጥጥን አገልግሎት በትክክል ይገልፃል።"
+            },
+            {
+                id: 12,
+                exercise: "Exercise 2: Sentence Construction & Vocabulary",
+                oromoo: "somba (ሳንባ)",
+                amharic: "ትክክለኛውን ዓረፍተ-ነገር ይምረጡ፡",
+                options: [
+                    { key: "A", text: "Adurreen somba nyaatte. (ድመቷ ሳንባ በላች።)" },
+                    { key: "B", text: "Dhaamni hamaan jira. (ከባድ ብርድ አለ።)" },
+                    { key: "C", text: "Arbi baala nyaata. (ዝሆን ቅጠል ይበላል።)" },
+                    { key: "D", text: "Kophee kee uffadhu. (ጫማህን ልበስ።)" }
+                ],
+                answer: "A",
+                explain_en: "'Somba' means lungs (organ or meat). Option A details a simple feline scenario: 'The cat ate the lung.'",
+                explain_am: "'somba' ማለት 'ሳንባ' ማለት ነው። አማራጭ A 'ድመቷ ሳንባ በላች' በሚል ቃሉን በትክክል በዓረፍተ-ነገር ውስጥ ይጠቀማል።"
+            },
+            {
+                id: 13,
+                exercise: "Exercise 2: Sentence Construction & Vocabulary",
+                oromoo: "damma (ማር)",
+                amharic: "ትክክለኛውን ዓረፍተ-ነገር ይምረጡ፡",
+                options: [
+                    { key: "A", text: "Cabbii bishaan ta'e. (በረዶው ውኃ ሆነ።)" },
+                    { key: "B", text: "Dammi ni mi'aawa. (ማር ይጣፍጣል።)" },
+                    { key: "C", text: "Marqaan baay'ee ho'aa dha. (ገንፎው በጣም ትኩስ ነው።)" },
+                    { key: "D", text: "Harka kee qabrii. (እጅህን ያዝ።)" }
+                ],
+                answer: "B",
+                explain_en: "'Damma' means honey. Option B explains its chemical properties: 'Honey is sweet.'",
+                explain_am: "'damma' ማለት 'ማር' ማለት ነው። አማራጭ B 'ማር ይጣፍጣል' በሚል የማርን ጣዕም በትክክል ይገልፃል።"
+            },
+            {
+                id: 14,
+                exercise: "Exercise 2: Sentence Construction & Vocabulary",
+                oromoo: "furdaa (ወፍራም)",
+                amharic: "ትክክለኛውን ዓረፍተ-ነገር ይምረጡ፡",
+                options: [
+                    { key: "A", text: "Inni gurbaa furdaa dha. (እሱ ወፍራም ወንድ ልጅ ነው።)" },
+                    { key: "B", text: "Naachi bishaan keessa deema. (አዞ በውኃ ውስጥ ይሄዳል።)" },
+                    { key: "C", text: "Saanduqa kana olkaasi. (ይህን ሳጥን ወደላይ አንሳ።)" },
+                    { key: "D", text: "Jirbiin uffata bareeda ta'a. (ከጥጥ የሚያምር ልብስ ይወጣል።)" }
+                ],
+                answer: "A",
+                explain_en: "'Furdaa' is the descriptive adjective for fat/thick. Option A refers to a male youth's physique.",
+                explain_am: "'furdaa' ማለት 'ወፍራም' ማለት ነው። አማራጭ A 'እሱ ወፍራም ልጅ ነው' በሚል ይህንን ገላጭ ቅጽል በትክክል ይጠቀማል።"
+            },
+            {
+                id: 15,
+                exercise: "Exercise 2: Sentence Construction & Vocabulary",
+                oromoo: "cabbii (በረዶ)",
+                amharic: "ትክክለኛውን ዓረፍተ-ነገር ይምረጡ፡",
+                options: [
+                    { key: "A", text: "Somba hundi ni barbaadu. (ሳንባን ሁሉም ይፈልጋሉ።)" },
+                    { key: "B", text: "Kopheen sun jabaa dha. (ያ ጫማ ጠንካራ ነው።)" },
+                    { key: "C", text: "Cabbiin adii dha. (በረዶ ነጭ ነው።)" },
+                    { key: "D", text: "Dhaamni kun natti hammaate. (ይህ ብርድ በረታብኝ።)" }
+                ],
+                answer: "C",
+                explain_en: "'Cabbii' stands for ice or snow. Option C refers to the default visual color property: 'Ice/snow is white.'",
+                explain_am: "'cabbii' ማለት 'በረዶ' ማለት ነው። አማራጭ C 'በረዶ ነጭ ነው' በሚል የቃሉን ቀለም እና ባህሪ በትክክል ይገልፃል።"
+            },
+            {
+                id: 16,
+                exercise: "Exercise 2: Sentence Construction & Vocabulary",
+                oromoo: "saanduqa (ሳጥን)",
+                amharic: "ትክክለኛውን ዓረፍተ-ነገር ይምረጡ፡",
+                options: [
+                    { key: "A", text: "Saanduqa keessa qarshiin jira. (ሳጥኑ ውስጥ ብር አለ።)" },
+                    { key: "B", text: "Dammi baay'ee mi'aawa dha. (ማር በጣም ጣፋጭ ነው።)" },
+                    { key: "C", text: "Arbi mutaa qaba. (ዝሆን ሻንጣ አለው።)" },
+                    { key: "D", text: "Marqaa nyaachuu jaallata. (ገንፎ መብላት ይወዳል።)" }
+                ],
+                answer: "A",
+                explain_en: "'Saanduqa' translates directly to a box or container. Option A notes monetary content storage.",
+                explain_am: "'saanduqa' ማለት 'ሳጥን' ማለት ነው። አማራጭ A 'ሳጥኑ ውስጥ ብር አለ' በሚል ሳጥን ለዕቃ ማስቀመጫነት እንደሚያገለግል ያሳያል።"
+            },
+            {
+                id: 17,
+                exercise: "Exercise 2: Sentence Construction & Vocabulary",
+                oromoo: "dhaama (ብርድ / ቅዝቃዜ)",
+                amharic: "ትክክለኛውን ዓረፍተ-ነገር ይምረጡ፡",
+                options: [
+                    { key: "A", text: "Harka koo na dhukkuba. (እጄን ያመኛል።)" },
+                    { key: "B", text: "Naachi sun guddaa dha. (ያ አዞ ትልቅ ነው።)" },
+                    { key: "C", text: "Har'a dhaamni jira. (ዛሬ ብርድ አለ።)" },
+                    { key: "D", text: "Jirbiin ni gurgurama. (ጥጥ ይሸጣል፡፡)" }
+                ],
+                answer: "C",
+                explain_en: "'Dhaama' denotes coldness or draft atmosphere. Option C is the perfect environmental status statement.",
+                explain_am: "'dhaama' ማለት 'ብርድ ወይም ቅዝቃዜ' ማለት ነው። አማራጭ C 'ዛሬ ብርድ አለ' በሚል የአየር ሁኔታን ለመግለጽ ቃሉን በትክክል ይጠቀማል።"
+            },
+
+            // Exercise 3: Singular vs Plural (18 - 40)
+            {
+                id: 18,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: nama (ሰው)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "A",
+                explain_en: "'Nama' is singular, representing a single human or person. The plural form is 'namoota'.",
+                explain_am: "'nama' ማለት 'ሰው' ማለት ሲሆን ነጠላ (Qeenxee) ቃል ነው። ብዙ ቁጥሩ 'namoota' (ሰዎች) ይሆናል።"
+            },
+            {
+                id: 19,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: namoota (ሰዎች)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "B",
+                explain_en: "'Namoota' uses the '-oota' plural suffix for pluralization, representing multiple people.",
+                explain_am: "'namoota' (ሰዎች) የሚለው ቃል '-oota' የሚለውን ብዙ ቁጥር ማሳያ ቅጥያ በመጠቀም የተመሰረተ ብዙ (Baay'ina) ቃል ነው።"
+            },
+            {
+                id: 20,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: farda (ፈረስ)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "A",
+                explain_en: "'Farda' represents a single horse, which is in singular form. Plural form is 'fardeen'.",
+                explain_am: "'farda' (ፈረስ) የሚለው ቃል ነጠላ (Qeenxee) ነው። ብዙ ቁጥሩ 'fardeen' ይሆናል።"
+            },
+            {
+                id: 21,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: fardeen (ፈረሶች)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "B",
+                explain_en: "'Fardeen' represents plural horses using the modern collective pluralizing suffix '-een'.",
+                explain_am: "'fardeen' (ፈረሶች) የሚለው ቃል '-een' የሚለውን የብዙ ቁጥር ማሳያ በመጠቀም የተመሰረተ ብዙ (Baay'ina) ቃል ነው።"
+            },
+            {
+                id: 22,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: kitaabilee (መጻሕፍት)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "B",
+                explain_en: "'Kitaabilee' is pluralized via suffixation of '-ee' or '-lee' representing books.",
+                explain_am: "'kitaabilee' (መጻሕፍት) የሚለው ቃል የብዙ ቁጥርን ሁኔታ የሚገልጽ ብዙ (Baay'ina) ቃል ነው።"
+            },
+            {
+                id: 23,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: kitaaba (መጽሐፍ)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "A",
+                explain_en: "'Kitaaba' refers to a single book.",
+                explain_am: "'kitaaba' (መጽሐፍ) አንድን ነገር ብቻ የሚገልጽ ነጠላ (Qeenxee) ቃል ነው።"
+            },
+            {
+                id: 24,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: hoolaa (በግ)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "A",
+                explain_en: "'Hoolaa' represents a single sheep.",
+                explain_am: "'hoolaa' (በግ) አንድ እንስሳን የሚወክል ነጠላ (Qeenxee) ቃል ነው።"
+            },
+            {
+                id: 25,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: gaala (ግመል)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "A",
+                explain_en: "'Gaala' denotes a singular camel.",
+                explain_am: "'gaala' (ግመል) አንድን ግመል የሚገልጽ ነጠላ (Qeenxee) ቃል ነው።"
+            },
+            {
+                id: 26,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: sangaa (በሬ)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "A",
+                explain_en: "'Sangaa' represents a singular ox.",
+                explain_am: "'sangaa' (በሬ) ነጠላ (Qeenxee) ቃል ነው።"
+            },
+            {
+                id: 27,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: re'ee (ፍየል)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "A",
+                explain_en: "'Re'ee' is singular, representing one goat.",
+                explain_am: "'re'ee' (ፍየል) ነጠላ (Qeenxee) ቃል ነው።"
+            },
+            {
+                id: 28,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: mukkeen (ዛፎች)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "B",
+                explain_en: "'Mukkeen' is the collective plural of 'muka' (tree) using the suffix '-een'.",
+                explain_am: "'mukkeen' (ዛፎች) የሚለው ቃል 'muka' (ዛፍ) ከሚለው ቃል የተገኘ ብዙ (Baay'ina) ቃል ነው።"
+            },
+            {
+                id: 29,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: muka (ዛፍ)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "A",
+                explain_en: "'Muka' is singular for a single tree/timber.",
+                explain_am: "'muka' (ዛፍ) ነጠላ (Qeenxee) ቃል ነው።"
+            },
+            {
+                id: 30,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: sangoota (በሬዎች)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "B",
+                explain_en: "'Sangoota' is the pluralized form of 'sangaa' (ox).",
+                explain_am: "'sangoota' (በሬዎች) የ'sangaa' ብዙ ቁጥር ሲሆን ብዙ (Baay'ina) ቃል ነው።"
+            },
+            {
+                id: 31,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: sooressa (ሀብታም)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "A",
+                explain_en: "'Sooressa' is the singular noun denoting a wealthy male individual.",
+                explain_am: "'sooressa' (ሀብታም) ወንድን የሚገልጽ ነጠላ (Qeenxee) ቃል ነው።"
+            },
+            {
+                id: 32,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: re'oota (ፍየሎች)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "B",
+                explain_en: "'Re'oota' represents the plural form of 're'ee' (goats).",
+                explain_am: "'re'oota' (ፍየሎች) የ're'ee' ብዙ ቁጥር ሲሆን ብዙ (Baay'ina) ቃል ነው።"
+            },
+            {
+                id: 33,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: jaarsa (ሸማግሌ)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "A",
+                explain_en: "'Jaarsa' represents a single elder man, which is singular.",
+                explain_am: "'jaarsa' (ሸማግሌ) ነጠላ (Qeenxee) ቃል ነው።"
+            },
+            {
+                id: 34,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: gaarren (ተራራዎች)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "B",
+                explain_en: "'Gaarren' represents plural mountains/ranges derived from 'gaara'.",
+                explain_am: "'gaarren' (ተራራዎች) የ'gaara' (ተራራ) ብዙ ቁጥር ሲሆን ብዙ (Baay'ina) ቃል ነው።"
+            },
+            {
+                id: 35,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: jaarsolii (ሽማግሌዎች)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "B",
+                explain_en: "'Jaarsolii' is the collective plural of 'jaarsa' (elders).",
+                explain_am: "'jaarsolii' (ሽማግሌዎች) የ'jaarsa' ብዙ ቁጥር ሲሆን ብዙ (Baay'ina) ቃል ነው።"
+            },
+            {
+                id: 36,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: sooreyyii (ሀብታሞች)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "B",
+                explain_en: "'Sooreyyii' represents plural rich individuals.",
+                explain_am: "'sooreyyii' (ሀብታሞች) የ'sooressa' ብዙ ቁጥር ሲሆን ብዙ (Baay'ina) ቃል ነው።"
+            },
+            {
+                id: 37,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: jaldeeyyii (ዝንጀሮዎች)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "B",
+                explain_en: "'Jaldeeyyii' is the pluralized form of 'jaldeessa' (monkeys/baboons).",
+                explain_am: "'jaldeeyyii' (ዝንጀሮዎች) የ'jaldeessa' ብዙ ቁጥር ሲሆን ብዙ (Baay'ina) ቃል ነው።"
+            },
+            {
+                id: 38,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: gaara (ተራራ)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "A",
+                explain_en: "'Gaara' represents a single mountain.",
+                explain_am: "'gaara' (ተራራ) ነጠላ (Qeenxee) ቃል ነው።"
+            },
+            {
+                id: 39,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: jaldeessa (ዝንጀሮ)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "A",
+                explain_en: "'Jaldeessa' is singular, denoting a single monkey.",
+                explain_am: "'jaldeessa' (ዝንጀሮ) ነጠላ (Qeenxee) ቃል ነው።"
+            },
+            {
+                id: 40,
+                exercise: "Exercise 3: Singular vs Plural (Qeenxee fi Baay'ina)",
+                oromoo: "Identify: hoolota (በጎች)",
+                amharic: "ቃሉ ነጠላ ወይስ ብዙ መሆኑን ይለዩ፡",
+                options: [
+                    { key: "A", text: "Qeenxee (ነጠላ)" },
+                    { key: "B", text: "Baay'ina (ብዙ)" }
+                ],
+                answer: "B",
+                explain_en: "'Hoolota' is the pluralized form of 'hoolaa' (sheep).",
+                explain_am: "'hoolota' (በጎች) የ'hoolaa' ብዙ ቁጥር ሲሆን ብዙ (Baay'ina) ቃል ነው።"
+            },
+
+            // Exercise 4: Orthography & Glottal Stop / Hudhaa (') (41 - 47)
+            {
+                id: 41,
+                exercise: "Exercise 4: Orthography & Glottal Stop",
+                oromoo: "Correct placement of hudhaa for 'fee' (ጫነ):",
+                amharic: "ትክክለኛውን የጭረት (hudhaa) አቀማመጥ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "fe'e (ጫነ)" },
+                    { key: "B", text: "f'ee" },
+                    { key: "C", text: "feee'" },
+                    { key: "D", text: "'fee" }
+                ],
+                answer: "A",
+                explain_en: "In Afaan Oromoo, the glottal stop (hudhaa) is placed between vowels to indicate glottal closure. 'Fe'e' means loaded/strapped.",
+                explain_am: "በአፋን ኦሮሞ የጭረት ምልክት (hudhaa) የሚቀመጠው በነጠላ አናባቢዎች መካከል ድምጽን ለመለየት ነው። 'fe'e' ማለት 'ጫነ' ማለት ነው።"
+            },
+            {
+                id: 42,
+                exercise: "Exercise 4: Orthography & Glottal Stop",
+                oromoo: "Correct placement of hudhaa for 'due' (ሞተ):",
+                amharic: "ትክክለኛውን የጭረት (hudhaa) አቀማመጥ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "du'e (ሞተ)" },
+                    { key: "B", text: "d'ue" },
+                    { key: "C", text: "due'" },
+                    { key: "D", text: "'due" }
+                ],
+                answer: "A",
+                explain_en: "'Du'e' is the correct spelling, separating the vowels 'u' and 'e' to represent 'he died'.",
+                explain_am: "'du'e' የሚለው ቃል 'u' እና 'e' የሚሉትን ድምፆች በመለየት 'ሞተ' የሚለውን ቃል በትክክል ይወክላል።"
+            },
+            {
+                id: 43,
+                exercise: "Exercise 4: Orthography & Glottal Stop",
+                oromoo: "Correct placement of hudhaa for 'gabeela' (መደርደሪያ / ጠረጴዛ):",
+                amharic: "ትክክለኛውን የጭረት (hudhaa) አቀማመጥ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "gabe'ela" },
+                    { key: "B", text: "gabeel'a" },
+                    { key: "C", text: "gab'eela (መደርደሪያ)" },
+                    { key: "D", text: "'gabeela" }
+                ],
+                answer: "C",
+                explain_en: "According to standard orthography, 'gab'eela' places the glottal stop after the consonant 'b' and before the double vowel 'ee'.",
+                explain_am: "በመፅሐፉ ደንብ መሰረት 'gab'eela' የሚለው ቃል ጭረቱ 'b' እና 'ee' በሚሉት ፊደላት መካከል በትክክል የተቀመጠበት ምርጫ ነው።"
+            },
+            {
+                id: 44,
+                exercise: "Exercise 4: Orthography & Glottal Stop",
+                oromoo: "Correct placement of hudhaa for 'daaima' (ሕፃን):",
+                amharic: "ትክክለኛውን የጭረት (hudhaa) አቀማመጥ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "da'aima" },
+                    { key: "B", text: "daa'ima (ሕፃን)" },
+                    { key: "C", text: "daaim'a" },
+                    { key: "D", text: "d'aaima" }
+                ],
+                answer: "B",
+                explain_en: "'Daa'ima' is spelling-correct, placing the hudhaa between the double vowel 'aa' and single vowel 'i'.",
+                explain_am: "'daa'ima' የሚለው ቃል 'aa' እና 'i' ባሉት አናባቢዎች መካከል ጭረቱን በትክክል ያስቀመጠ የ'ሕፃን' ትክክለኛ ጽሕፈት ነው።"
+            },
+            {
+                id: 45,
+                exercise: "Exercise 4: Orthography & Glottal Stop",
+                oromoo: "Correct placement of hudhaa for 'dhae' (መታ):",
+                amharic: "ትክክለኛውን የጭረት (hudhaa) አቀማመጥ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "dha'e (መታ)" },
+                    { key: "B", text: "dhaa'e" },
+                    { key: "C", text: "dh'ae" },
+                    { key: "D", text: "dhae'" }
+                ],
+                answer: "A",
+                explain_en: "The word 'dha'e' correctly positions the glottal stop between the diphthong vowel constructs.",
+                explain_am: "'dha'e' የሚለው ቃል የጭረት ምልክቱን በአናባቢዎች መካከል በማስቀመጥ 'መታ' የሚለውን ቃል በትክክል ያሳያል።"
+            },
+            {
+                id: 46,
+                exercise: "Exercise 4: Orthography & Glottal Stop",
+                oromoo: "Correct placement of hudhaa for 'kae' (ተነሳ):",
+                amharic: "ትክክለኛውን የጭረት (hudhaa) አቀማመጥ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "k'ae" },
+                    { key: "B", text: "ka'e (ተነሳ)" },
+                    { key: "C", text: "kae'" },
+                    { key: "D", text: "kaa'e" }
+                ],
+                answer: "B",
+                explain_en: "'Ka'e' represents the action verb 'stood up / got up' with spelling correct orthography.",
+                explain_am: "'ka'e' ማለት 'ተነሳ' ማለት ሲሆን የጭረት ምልክቱ በትክክል የተቀመጠበት ምርጫ ነው።"
+            },
+            {
+                id: 47,
+                exercise: "Exercise 4: Orthography & Glottal Stop",
+                oromoo: "Correct placement of hudhaa for 'kabe' (ከበበ / አጠረ):",
+                amharic: "ትክክለኛውን የጭረት (hudhaa) አቀማመጥ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "kab'e (ከበበ)" },
+                    { key: "B", text: "ka'be" },
+                    { key: "C", text: "kabe'" },
+                    { key: "D", text: "'kabe" }
+                ],
+                answer: "A",
+                explain_en: "The correct form is 'kab'e' showing a glottal stop after the consonant cluster to represent fenced/encircled.",
+                explain_am: "'kab'e' የሚለው ቃል 'ከበበ ወይም አጠረ' የሚለውን ቃል የሚወክል ሲሆን ጭረቱ ከኮንሶናንት ቀጥሎ በትክክል ተቀምጧል።"
+            },
+
+            // Exercise 5: Possessive Pronouns (Maqalee Walqabsiisaa) (48 - 53)
+            {
+                id: 48,
+                exercise: "Exercise 5: Possessive Pronouns",
+                oromoo: "Nuti kitaaba kana bitanne. Kanaafuu, kitaabni kun ______ ti.",
+                amharic: "እኛ ይህንን መጽሐፍ ገዛን። ስለዚህ ይህ መጽሐፍ የ______ ነው።",
+                options: [
+                    { key: "A", text: "keenya (የኛ)" },
+                    { key: "B", text: "koo (የኔ)" },
+                    { key: "C", text: "keessan (የእናንተ)" },
+                    { key: "D", text: "isaa (የእሱ)" }
+                ],
+                answer: "A",
+                explain_en: "The subject pronoun 'Nuti' (We) corresponds directly to the first-person plural possessive 'keenya' (our/ours).",
+                explain_am: "ባለቤቱ 'Nuti' (እኛ) ስለሆነ 'የእኛ' የሚለውን ባለቤትነት ለመግለጽ 'keenya' የሚለውን ተውላጠ-ስም መጠቀም አለብን።"
+            },
+            {
+                id: 49,
+                exercise: "Exercise 5: Possessive Pronouns",
+                oromoo: "Ati kitaaba kana bitatteetta. Kanaafuu, kitaabni kun kan ______ ti.",
+                amharic: "አንተ ይህንን መጽሐፍ ገዝተሃል። ስለዚህ ይህ መጽሐፍ የ______ ነው።",
+                options: [
+                    { key: "A", text: "ishee (የእሷ)" },
+                    { key: "B", text: "kee (ያንተ)" },
+                    { key: "C", text: "isaanii (የእነሱ)" },
+                    { key: "D", text: "keenya (የኛ)" }
+                ],
+                answer: "B",
+                explain_en: "The second-person singular pronoun 'Ati' (You) matches the possessive 'kee' (your/yours).",
+                explain_am: "ባለቤቱ 'Ati' (አንተ / አንቺ) በመሆኑ 'ያንተ / ያንቺ' የሚለውን ባለቤትነት ለመግለጽ 'kee' የሚለውን ቃል እንጠቀማለን።"
+            },
+            {
+                id: 50,
+                exercise: "Exercise 5: Possessive Pronouns",
+                oromoo: "Kitaaba kana isintu bitate. Kanaafuu, kitaabni kun kan ______.",
+                amharic: "ይህንን መጽሐፍ የገዛችሁት እናንተ ናችሁ። ስለዚህ ይህ መጽሐፍ የ______ ነው።",
+                options: [
+                    { key: "A", text: "koo (የኔ)" },
+                    { key: "B", text: "isaa (የእሱ)" },
+                    { key: "C", text: "keessan (የእናንተ)" },
+                    { key: "D", text: "isaanii (የእነሱ)" }
+                ],
+                answer: "C",
+                explain_en: "The pronoun 'isintu' is the emphatic plural form of 'you' (y'all), which maps to 'keessan' (yours).",
+                explain_am: "እዚህ ላይ 'isintu' (እናንተ ራሳችሁ) የሚለውን ቃል ስንጠቀም ባለቤትነቱን ለመግለጽ 'keessan' (የእናንተ) የሚለውን ቃል መጠቀም ይገባል።"
+            },
+            {
+                id: 51,
+                exercise: "Exercise 5: Possessive Pronouns",
+                oromoo: "Isheen kitaaba kana bitatte. Kanaafuu, kitaabni kun kan ______ ti.",
+                amharic: "እሷ ይህንን መጽሐፍ ገዝታለች። ስለዚህ ይህ መጽሐፍ የ______ ነው።",
+                options: [
+                    { key: "A", text: "ishee (የእሷ)" },
+                    { key: "B", text: "keenya (የኛ)" },
+                    { key: "C", text: "kee (ያንተ)" },
+                    { key: "D", text: "koo (የኔ)" }
+                ],
+                answer: "A",
+                explain_en: "The third-person singular feminine 'Isheen' (She) dictates the possessive pronoun 'ishee' (hers).",
+                explain_am: "ባለቤቱ 'Isheen' (እሷ) ስለሆነች 'የእሷ' የሚለውን ባለቤትነት ለመግለጽ 'ishee' የሚለውን ቃል እንጠቀማለን።"
+            },
+            {
+                id: 52,
+                exercise: "Exercise 5: Possessive Pronouns",
+                oromoo: "Inni kitaaba kana bitate. Kanaafuu, kitaabni kun kan ______ ti.",
+                amharic: "እሱ ይህንን መጽሐፍ ገዝቷል። ስለዚህ ይህ መጽሐፍ የ______ ነው።",
+                options: [
+                    { key: "A", text: "keessan (የእናንተ)" },
+                    { key: "B", text: "isaa (የእሱ)" },
+                    { key: "C", text: "isaanii (የእነሱ)" },
+                    { key: "D", text: "koo (የኔ)" }
+                ],
+                answer: "B",
+                explain_en: "The subject 'Inni' (He) links to the possessive suffix 'isaa' (his).",
+                explain_am: "ባለቤቱ 'Inni' (እሱ) በመሆኑ 'የእሱ' የሚለውን ባለቤትነት ለመግለጽ 'isaa' የሚለውን ቃል እንመርጣለን።"
+            },
+            {
+                id: 53,
+                exercise: "Exercise 5: Possessive Pronouns",
+                oromoo: "Isaan kitaaba kana bitatan. Kanaafuu, kitaabni kun kan ______.",
+                amharic: "እነሱ ይህንን መጽሐፍ ገዝተዋል። ስለዚህ ይህ መጽሐፍ የ______ ነው።",
+                options: [
+                    { key: "A", text: "isaanii (የእነሱ)" },
+                    { key: "B", text: "keenya (የኛ)" },
+                    { key: "C", text: "kee (ያንተ)" },
+                    { key: "D", text: "ishee (የእሷ)" }
+                ],
+                answer: "A",
+                explain_en: "The third-person plural 'Isaan' (They) corresponds with the possessive pronoun 'isaanii' (theirs).",
+                explain_am: "ባለቤቶቹ 'Isaan' (እነሱ) ስለሆኑ 'የእነሱ' የሚለውን ባለቤትነት ለመግለጽ 'isaanii' የሚለውን ቃል እንጠቀማለን።"
+            },
+
+            // Exercise 6: Subject-Verb Matching (54 - 60)
+            {
+                id: 54,
+                exercise: "Exercise 6: Subject-Verb Matching",
+                oromoo: "Select matching action clause for: Ani (እኔ)",
+                amharic: "ለ'Ani' ተስማሚ የሆነውን የድርጊት ማጠናቀቂያ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "harka kee dhiqadhu. (እጅህን ታጠብ።)" },
+                    { key: "B", text: "hiriyyaa koo waliinan qoradha. (ከጓደኛዬ ጋር አጠናለሁ።)" },
+                    { key: "C", text: "kitaaba keenya dubbisne. (መጽሐፋችንን አነበብን።)" },
+                    { key: "D", text: "uffata keessan miiccadhua. (ልብሳችሁን እጠቡ።)" }
+                ],
+                answer: "B",
+                explain_en: "The subject pronoun 'Ani' (I) corresponds to the first-person singular action verb conjugated as 'qoradha' with emphasis 'waliinan'.",
+                explain_am: "ባለቤቱ 'Ani' (እኔ) ስለሆነ ከመጀመሪያ ሰው ነጠላ ግሥ 'qoradha' (አጠናለሁ) ከሚለው ጋር ይጣጣማል።"
+            },
+            {
+                id: 55,
+                exercise: "Exercise 6: Subject-Verb Matching",
+                oromoo: "Select matching action clause for: Isaan (እነሱ)",
+                amharic: "ለ'Isaan' ተስማሚ የሆነውን የድርጊት ማጠናቀቂያ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "daras isaanii qulqulleessan. (ክፍላቸውን ያጸዳሉ።)" },
+                    { key: "B", text: "qubeessaa ishee argatte. (እርሳሷን አገኘች።)" },
+                    { key: "C", text: "kitaaba isaa olkaawwate. (መጽሐፉን አስቀመጠ።)" },
+                    { key: "D", text: "harka kee dhiqadhu. (እጅህን ታጠብ።)" }
+                ],
+                answer: "A",
+                explain_en: "'Isaan' matches with the verb conjugated for the third person plural, ending with '-an' (qulqulleessan).",
+                explain_am: "'Isaan' (እነሱ) ከሚለው የብዙ ቁጥር ባለቤት ጋር የሚሄደው 'qulqulleessan' (ያጸዳሉ) የሚለው የብዙ ቁጥር ግሥ ነው።"
+            },
+            {
+                id: 56,
+                exercise: "Exercise 6: Subject-Verb Matching",
+                oromoo: "Select matching action clause for: Nuti (እኛ)",
+                amharic: "ለ'Nuti' ተስማሚ የሆነውን የድርጊት ማጠናቀቂያ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "qubeessaa ishee argatte. (እርሳሷን አገኘች።)" },
+                    { key: "B", text: "kitaaba keenya dubbisne. (መጽሐፋችንን አነበብን።)" },
+                    { key: "C", text: "huccuu keessan miiccadhu. (ልብሳችሁን እጠቡ።)" },
+                    { key: "D", text: "hiriyyaa koo waliinan qoradha. (ከጓደኛዬ ጋር አጠናለሁ።)" }
+                ],
+                answer: "B",
+                explain_en: "The first-person plural pronoun 'Nuti' matches the verb suffix '-ne' (dubbisne - we read).",
+                explain_am: "'Nuti' (እኛ) የሚለው ባለቤት 'dubbisne' (አነበብን) ከሚለው የመጀመሪያ ሰው ብዙ ቁጥር ግሥ ጋር ይጣጣማል።"
+            },
+            {
+                id: 57,
+                exercise: "Exercise 6: Subject-Verb Matching",
+                oromoo: "Select matching action clause for: Ati (አንተ / አንቺ)",
+                amharic: "ለ'Ati' ተስማሚ የሆነውን የድርጊት ማጠናቀቂያ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "harka kee dhiqadhu. (እጅህን ታጠብ።)" },
+                    { key: "B", text: "daras isaanii qulqulleessan. (ክፍላቸውን ያጸዳሉ።)" },
+                    { key: "C", text: "kitaaba isaa olkaawwate. (መጽሐፉን አስቀመጠ።)" },
+                    { key: "D", text: "kitaaba keenya dubbisne. (መጽሐፋችንን አነበብን።)" }
+                ],
+                answer: "A",
+                explain_en: "'Ati' correlates with the singular second-person command ending 'dhiqadhu' (wash!).",
+                explain_am: "'Ati' (አንተ / አንቺ) ከሚለው ጋር የሚሄደው 'dhiqadhu' (ታጠብ/ታጠቢ) የሚለው የትዕዛዝ ግሥ ነው።"
+            },
+            {
+                id: 58,
+                exercise: "Exercise 6: Subject-Verb Matching",
+                oromoo: "Select matching action clause for: Isheen (እሷ)",
+                amharic: "ለ'Isheen' ተስማሚ የሆነውን የድርጊት ማጠናቀቂያ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "hiriyyaa koo waliinan qoradha. (ከጓደኛዬ ጋር አጠናለሁ።)" },
+                    { key: "B", text: "kitaaba keenya dubbisne. (መጽሐፋችንን አነበብን።)" },
+                    { key: "C", text: "qubeessaa ishee argatte. (እርሳሷን አገኘች።)" },
+                    { key: "D", text: "daras isaanii qulqulleessan. (ክፍላቸውን ያጸዳሉ።)" }
+                ],
+                answer: "C",
+                explain_en: "'Isheen' matches the feminine singular verb form 'argatte' (she found).",
+                explain_am: "'Isheen' (እሷ) ከሚለው የሴት አንቀጽ ጋር የሚስማማው 'argatte' (አገኘች) የሚለው ግሥ ነው።"
+            },
+            {
+                id: 59,
+                exercise: "Exercise 6: Subject-Verb Matching",
+                oromoo: "Select matching action clause for: Isin (እናንተ / እርስዎ)",
+                amharic: "ለ'Isin' ተስማሚ የሆነውን የድርጊት ማጠናቀቂያ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "huccuu keessan miiccadhua. (ልብሳችሁን እጠቡ።)" },
+                    { key: "B", text: "harka kee dhiqadhu. (እጅህን ታጠብ።)" },
+                    { key: "C", text: "kitaaba isaa olkaawwate. (መጽሐፉን አስቀመጠ።)" },
+                    { key: "D", text: "qubeessaa ishee argatte. (እርሳሷን አገኘች።)" }
+                ],
+                answer: "A",
+                explain_en: "'Isin' (You, plural/formal) matches the command verb 'miiccadhua' (wash!).",
+                explain_am: "'Isin' (እናንተ / እርስዎ) ከሚለው የብዙ ቁጥር ባለቤት ጋር 'miiccadhua' (እጠቡ) የሚለው የትዕዛዝ ግሥ ይጣጣማል።"
+            },
+            {
+                id: 60,
+                exercise: "Exercise 6: Subject-Verb Matching",
+                oromoo: "Select matching action clause for: Inni (እሱ)",
+                amharic: "ለ'Inni' ተስማሚ የሆነውን የድርጊት ማጠናቀቂያ ይምረጡ፡",
+                options: [
+                    { key: "A", text: "kitaaba keenya dubbisne. (መጽሐፋችንን አነበብን።)" },
+                    { key: "B", text: "kitaaba isaa olkaawwate. (መጽሐፉን አስቀመጠ።)" },
+                    { key: "C", text: "daras isaanii qulqulleessan. (ክፍላቸውን ያጸዳሉ።)" },
+                    { key: "D", text: "hiriyyaa koo waliinan qoradha. (ከጓደኛዬ ጋር አጠናለሁ።)" }
+                ],
+                answer: "B",
+                explain_en: "'Inni' matches the third-person singular masculine action verb conjugation 'olkaawwate' (he put away).",
+                explain_am: "'Inni' (እሱ) ከሚለው ጋር የሚሄደው 'olkaawwate' (አስቀመጠ) የሚለው የሶስተኛ ሰው ነጠላ ግሥ ነው።"
+            },
+
+            // Exercise 7: Associations & Word Conceptual Networks (61 - 63)
+            {
+                id: 61,
+                exercise: "Exercise 7: Associations & Word Networks",
+                oromoo: "Which group of verbs is fully related to the noun: midhaan (እህል / ሰብል)",
+                amharic: "ከ'midhaan' (እህል) ስም ጋር ሙሉ በሙሉ የሚዛመዱት ግሶች የትኞቹ ናቸው?",
+                options: [
+                    { key: "A", text: "facaasuu, haamuun, daakuu, nyaachuu (መዝራት፣ ማጨድ፣ መፍጨት፣ መብላት)" },
+                    { key: "B", text: "dhuguu, waraabuu, dhangalaasuu (መጠጣት፣ መቀዳት፣ ማፍሰስ)" },
+                    { key: "C", text: "uffachuu, bitachuu, miiccachuu (መልበስ፣ መግዛት፣ ማጠብ)" },
+                    { key: "D", text: "rigaachuu, qulqulleessuu, kuttachuu (መቦረሽ፣ ማጽዳት፣ መቁረጥ)" }
+                ],
+                answer: "A",
+                explain_en: "The noun 'midhaan' represents grains/crops. The verbs associated with agricultural processing and consumption are 'facaasuu' (to sow), 'haamuun' (to harvest), 'daakuu' (to grind), and 'nyaachuu' (to eat).",
+                explain_am: "'midhaan' (እህል) ከእርሻ እና ከምግብ ዝግጅት ጋር የተያያዘ በመሆኑ 'facaasuu' (መዝራት)፣ 'haamuun' (ማጨድ)፣ 'daakuu' (መፍጨት) እና 'nyaachuu' (መብላት) ከሚሉት ግሶች ጋር በቀጥታ ይዛመዳል።"
+            },
+            {
+                id: 62,
+                exercise: "Exercise 7: Associations & Word Networks",
+                oromoo: "Which group of verbs is fully related to the noun: ilkaan (ጥርስ)",
+                amharic: "ከ'ilkaan' (ጥርስ) ስም ጋር ሙሉ በሙሉ የሚዛመዱት ግሶች የትኞቹ ናቸው?",
+                options: [
+                    { key: "A", text: "uffachuu, hodhuu, bitachuu (መልበስ፣ መስፋት፣ መግዛት)" },
+                    { key: "B", text: "rigachuu, qulqulleessuu, culukuusuu (መቦረሽ፣ ማጽዳት፣ ማብረቅረቅ)" },
+                    { key: "C", text: "waraabuu, buusuu, borcuu (መቅዳት፣ ማውረድ፣ ማደፍረስ)" },
+                    { key: "D", text: "facaasuu, haamuun, bulgitiin (መዝራት፣ ማጨድ)" }
+                ],
+                answer: "B",
+                explain_en: "The noun 'ilkaan' means teeth. Actions related to dental hygiene are 'rigachuu' (to brush), 'qulqulleessuu' (to clean), and 'culukuusuu' (to shine).",
+                explain_am: "'ilkaan' (ጥርስ) ከጤና አጠባበቅ ጋር የተያያዘ ስለሆነ 'rigachuu' (መቦረሽ)፣ 'qulqulleessuu' (ማጽዳት) እና 'culukuusuu' (ማብረቅረቅ) ከሚሉት የጽዳት ድርጊቶች ጋር ይገናኛል።"
+            },
+            {
+                id: 63,
+                exercise: "Exercise 7: Associations & Word Networks",
+                oromoo: "Which context is the most direct conceptual associate for: gurguruu (መሸጥ)",
+                amharic: "ለ'gurguruu' (መሸጥ) ቀጥተኛ ተያያዥነት ያለው ጽንሰ-ሀሳብ የትኛው ነው?",
+                options: [
+                    { key: "A", text: "bitachuu, qarshii, gabaa, jidduu (መግዛት፣ ገንዘብ፣ ገበያ)" },
+                    { key: "B", text: "bishaan, dhuguu, borcuu (ውኃ፣ መጠጣት፣ ማደፍረስ)" },
+                    { key: "C", text: "ilkaan, rigachuu, qulqulluu (ጥርስ፣ መቦረሽ)" },
+                    { key: "D", text: "uffata, daaruu, hodhuu (ልብስ፣ መስፋት)" }
+                ],
+                answer: "A",
+                explain_en: "Selling ('gurguruu') is a commercial trade activity. Its directly linked concepts are buying ('bitachuu'), money ('qarshii'), and market ('gabaa').",
+                explain_am: "'gurguruu' (መሸጥ) ከንግድ ዝውውር ጋር የተያያዘ በመሆኑ 'bitachuu' (መግዛት)፣ 'qarshii' (ገንዘብ) እና 'gabaa' (ገበያ) ከሚሉት ቃላት ጋር በቀጥታ ይገናኛል።"
+            },
+
+            // Exercise 8: Syllable Segmentation (Jechoota Qoqqqooduun Dubbisi) (64 - 70)
+            {
+                id: 64,
+                exercise: "Exercise 8: Syllable Segmentation",
+                oromoo: "Syllable breakdown for: Qabee (የውኃ ዕቃ / ቅል)",
+                amharic: "ለ'Qabee' ትክክለኛውን የቃላት ክፍፍል ይምረጡ፡",
+                options: [
+                    { key: "A", text: "qa-bee" },
+                    { key: "B", text: "qab-ee" },
+                    { key: "C", text: "q-a-b-e-e" },
+                    { key: "D", text: "qa-b-ee" }
+                ],
+                answer: "A",
+                explain_en: "The word 'Qabee' divides phonetically and orthographically into CV-CVV structure: 'qa-bee'.",
+                explain_am: "'Qabee' የሚለው ቃል የድምፅ ክፍፍሉ 'qa-bee' በሚል የፊደል መዋቅር ላይ የተመሰረተ ነው።"
+            },
+            {
+                id: 65,
+                exercise: "Exercise 8: Syllable Segmentation",
+                oromoo: "Syllable breakdown for: Haaduu (ምላጭ)",
+                amharic: "ለ'Haaduu' ትክክለኛውን የቃላት ክፍፍል ይምረጡ፡",
+                options: [
+                    { key: "A", text: "haad-uu" },
+                    { key: "B", text: "ha-duu" },
+                    { key: "C", text: "haa-duu" },
+                    { key: "D", text: "ha-a-duu" }
+                ],
+                answer: "C",
+                explain_en: "'Haaduu' splits as CVV-CVV structure, hence the division is 'haa-duu'.",
+                explain_am: "'Haaduu' (ምላጭ) የሚለው ቃል ድምፅ 'haa-duu' በሚል ክፍፍል በትክክል ይዋቀራል።"
+            },
+            {
+                id: 66,
+                exercise: "Exercise 8: Syllable Segmentation",
+                oromoo: "Syllable breakdown for: Fallaana (ማንኪያ)",
+                amharic: "ለ'Fallaana' ትክክለኛውን የቃላት ክፍፍል ይምረጡ፡",
+                options: [
+                    { key: "A", text: "fal-laa-na" },
+                    { key: "B", text: "fa-llaa-na" },
+                    { key: "C", text: "fall-aa-na" },
+                    { key: "D", text: "fal-la-an-a" }
+                ],
+                answer: "A",
+                explain_en: "In Oromo, double consonants are divided between syllables. Thus, 'Fallaana' is segmented as 'fal-laa-na'.",
+                explain_am: "በአፋን ኦሮሞ ድርብ ተነባቢዎች በቃላት ክፍፍል ጊዜ ይለያያሉ። ስለዚህ 'Fallaana' (ማንኪያ) 'fal-laa-na' በሚል ይከፈላል።"
+            },
+            {
+                id: 67,
+                exercise: "Exercise 8: Syllable Segmentation",
+                oromoo: "Syllable breakdown for: Waancaa (ዋንጫ / ስኒ)",
+                amharic: "ለ'Waancaa' ትክክለኛውን የቃላት ክፍፍል ይምረጡ፡",
+                options: [
+                    { key: "A", text: "waa-ncaa" },
+                    { key: "B", text: "waan-caa" },
+                    { key: "C", text: "wa-an-caa" },
+                    { key: "D", text: "waanc-aa" }
+                ],
+                answer: "B",
+                explain_en: "'Waancaa' divides logically after the nasal consonant 'n' yielding 'waan-caa'.",
+                explain_am: "'Waancaa' የሚለው ቃል የአነባብ ክፍፍሉ 'waan-caa' በሚለው መዋቅር ይፈጸማል።"
+            },
+            {
+                id: 68,
+                exercise: "Exercise 8: Syllable Segmentation",
+                oromoo: "Syllable breakdown for: Xuwwee (የሸክላ ድስት)",
+                amharic: "ለ'Xuwwee' ትክክለኛውን የቃላት ክፍፍል ይምረጡ፡",
+                options: [
+                    { key: "A", text: "xuw-wee" },
+                    { key: "B", text: "xu-wwee" },
+                    { key: "C", text: "xuww-ee" },
+                    { key: "D", text: "x-u-w-w-e-e" }
+                ],
+                answer: "A",
+                explain_en: "The doubled consonant 'ww' splits between syllables, resulting in 'xuw-wee'.",
+                explain_am: "'Xuwwee' (የሸክላ ድስት) ድርብ 'ww' ፊደላትን በመሀል በመክፈል 'xuw-wee' በሚል ይዋቀራል።"
+            },
+            {
+                id: 69,
+                exercise: "Exercise 8: Syllable Segmentation",
+                oromoo: "Syllable breakdown for: Sanduuqa (ሳጥን)",
+                amharic: "ለ'Sanduuqa' ትክክለኛውን የቃላት ክፍፍል ይምረጡ፡",
+                options: [
+                    { key: "A", text: "sa-nduu-qa" },
+                    { key: "B", text: "san-duu-qa" },
+                    { key: "C", text: "sand-uu-qa" },
+                    { key: "D", text: "san-du-u-qa" }
+                ],
+                answer: "B",
+                explain_en: "'Sanduuqa' splits phonetically as CVC-CVV-CV, which is written as 'san-duu-qa'.",
+                explain_am: "'Sanduuqa' የሚለው ቃል ድምፅ 'san-duu-qa' በሚል የቃላት መዋቅር ይከፈላል።"
+            },
+            {
+                id: 70,
+                exercise: "Exercise 8: Syllable Segmentation",
+                oromoo: "Syllable breakdown for: Gingilchaa (ወንፊት)",
+                amharic: "ለ'Gingilchaa' ትክክለኛውን የቃላት ክፍፍል ይምረጡ፡",
+                options: [
+                    { key: "A", text: "gi-ngi-Ichaa" },
+                    { key: "B", text: "gin-gil-chaa" },
+                    { key: "C", text: "ging-il-chaa" },
+                    { key: "D", text: "gin-gi-l-chaa" }
+                ],
+                answer: "B",
+                explain_en: "'Gingilchaa' splits systematically into three distinct syllables: 'gin-gil-chaa'.",
+                explain_am: "'Gingilchaa' (ወንፊት) የሚለው ቃል የድምፅ አወቃቀሩ በሶስት ይከፈላል፤ እሱም 'gin-gil-chaa' ነው።"
+            }
+        ];
+
+        // Diagnostic Application State Object
+        const examState = {
+            studentName: "",
+            studentId: "",
+            activeIndex: 0,
+            answers: {},      // questionId -> chosen key ("A", "B", etc.)
+            skipped: {},      // questionId -> boolean
+            timeRemaining: 3600, // 60 minutes in seconds
+            timerInterval: null,
+            examFinished: false,
+            voiceActive: false,
+            britishVoice: null,
+            narratorSpeed: 0.95
+        };
+
+        // Initialize Native British English Speech Synthesis on Application Boot
+        window.addEventListener('DOMContentLoaded', () => {
+            initSpeechSynthesis();
+            buildInteractiveSidebar();
+        });
+
+        function initSpeechSynthesis() {
+            if ('speechSynthesis' in window) {
+                const fetchVoices = () => {
+                    const voices = window.speechSynthesis.getVoices();
+                    // Target en-GB (British) standard accents
+                    const gbVoices = voices.filter(v => v.lang.includes('GB') || v.lang.includes('gb') || v.name.includes('United Kingdom') || v.name.includes('British'));
+                    const selectEl = document.getElementById('narrator-voice');
+                    
+                    if (selectEl) {
+                        selectEl.innerHTML = '';
+                        if (gbVoices.length > 0) {
+                            examState.britishVoice = gbVoices[0];
+                            gbVoices.forEach(v => {
+                                const opt = document.createElement('option');
+                                opt.value = v.name;
+                                opt.innerText = `${v.name} (${v.lang})`;
+                                selectEl.appendChild(opt);
+                            });
+                        } else {
+                            // Fallback to any English narrator
+                            const enVoices = voices.filter(v => v.lang.startsWith('en'));
+                            if (enVoices.length > 0) {
+                                examState.britishVoice = enVoices[0];
+                                enVoices.forEach(v => {
+                                    const opt = document.createElement('option');
+                                    opt.value = v.name;
+                                    opt.innerText = `${v.name} (Fallback)`;
+                                    selectEl.appendChild(opt);
+                                });
+                            } else {
+                                selectEl.innerHTML = '<option value="none">No English Narrator Found</option>';
+                            }
+                        }
+                    }
+                };
+
+                fetchVoices();
+                if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                    window.speechSynthesis.onvoiceschanged = fetchVoices;
+                }
+            }
+        }
+
+        // Narrator settings controller
+        function toggleNarratorPanel() {
+            const el = document.getElementById('narrator-panel');
+            el.classList.toggle('hidden');
+        }
+
+        function testNarratorSpeech() {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            
+            const text = "Hello! I am your dedicated British narrator. I will assist you in reading the Afaan Oromoo questions.";
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Apply configurations
+            const selectEl = document.getElementById('narrator-voice');
+            const speedEl = document.getElementById('narrator-speed');
+            
+            if (selectEl && selectEl.value !== 'none') {
+                const voices = window.speechSynthesis.getVoices();
+                const matched = voices.find(v => v.name === selectEl.value);
+                if (matched) utterance.voice = matched;
+            }
+            
+            if (speedEl) {
+                utterance.rate = parseFloat(speedEl.value);
+            }
+            
+            utterance.pitch = 1.0;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Construct Question navigation inside the sidebar
+        function buildInteractiveSidebar() {
+            const container = document.getElementById('exercise-sections-nav');
+            if (!container) return;
+            container.innerHTML = '';
+
+            // Group questions by exercise
+            const groups = {};
+            rawQuestionData.forEach(q => {
+                if (!groups[q.exercise]) {
+                    groups[q.exercise] = [];
+                }
+                groups[q.exercise].push(q);
+            });
+
+            Object.keys(groups).forEach(exerciseTitle => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = "space-y-2";
+
+                const sectionHeader = document.createElement('h4');
+                sectionHeader.className = "text-[11px] font-extrabold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-1 mt-3";
+                sectionHeader.innerText = exerciseTitle;
+                sectionDiv.appendChild(sectionHeader);
+
+                const buttonsGrid = document.createElement('div');
+                buttonsGrid.className = "grid grid-cols-5 gap-1.5";
+
+                groups[exerciseTitle].forEach(q => {
+                    const btn = document.createElement('button');
+                    btn.id = `nav-btn-${q.id}`;
+                    btn.className = "h-8 text-xs font-bold rounded-lg transition-all flex items-center justify-center border text-slate-500 bg-white border-slate-200 hover:bg-slate-50";
+                    btn.innerText = q.id;
+                    btn.onclick = () => jumpToQuestion(q.id - 1);
+                    buttonsGrid.appendChild(btn);
+                });
+
+                sectionDiv.appendChild(buttonsGrid);
+                container.appendChild(sectionDiv);
+            });
+        }
+
+        // Start Assessment
+        function startWorkbookQuiz(e) {
+            e.preventDefault();
+            const name = document.getElementById('student-name').value.trim();
+            const id = document.getElementById('student-id').value.trim();
+
+            if (!name || !id) return;
+
+            examState.studentName = name;
+            examState.studentId = id;
+
+            // Transition UI views
+            document.getElementById('landing-stage').classList.add('hidden');
+            document.getElementById('quiz-stage').classList.remove('hidden');
+            document.getElementById('timer-container').classList.remove('hidden');
+
+            // Boot Exam Logic
+            renderActiveQuestion();
+            startDiagnosticTimer();
+        }
+
+        // Timer controller
+        function startDiagnosticTimer() {
+            const timerEl = document.getElementById('timer');
+            examState.timerInterval = setInterval(() => {
+                examState.timeRemaining--;
+
+                if (examState.timeRemaining <= 0) {
+                    clearInterval(examState.timerInterval);
+                    timerEl.innerHTML = "<span>Time Expired!</span>";
+                    submitExamination();
+                    return;
+                }
+
+                const mins = Math.floor(examState.timeRemaining / 60);
+                const secs = examState.timeRemaining % 60;
+                const formattedMins = mins.toString().padStart(2, '0');
+                const formattedSecs = secs.toString().padStart(2, '0');
+                
+                timerEl.innerHTML = `<i class="fa-solid fa-clock animate-pulse"></i> <span>Time: ${formattedMins}:${formattedSecs}</span>`;
+            }, 1000);
+        }
+
+        // Redraw active index content
+        function renderActiveQuestion() {
+            const currentQ = rawQuestionData[examState.activeIndex];
+            
+            // Sync indicators
+            document.getElementById('question-indicator').innerText = `Question ${currentQ.id} of 70`;
+            document.getElementById('question-exercise-title').innerText = currentQ.exercise;
+            document.getElementById('question-exercise-subtitle').innerText = getExerciseSubtitle(currentQ.exercise);
+            document.getElementById('question-text-oromoo').innerText = currentQ.oromoo;
+            document.getElementById('question-text-amharic').innerText = currentQ.amharic;
+
+            // Render option choices
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+
+            const chosenAnswer = examState.answers[currentQ.id];
+
+            currentQ.options.forEach(opt => {
+                const button = document.createElement('button');
+                button.className = "w-full text-left p-4 rounded-xl border transition-all flex items-center justify-between group focus:outline-none";
+                
+                // Content of option
+                const textSpan = document.createElement('span');
+                textSpan.className = "text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-3";
+                
+                const badge = document.createElement('span');
+                badge.className = "bg-slate-100 text-slate-600 w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center group-hover:bg-slate-200 transition-colors";
+                badge.innerText = opt.key;
+                
+                textSpan.appendChild(badge);
+                
+                const label = document.createElement('span');
+                label.innerText = opt.text;
+                textSpan.appendChild(label);
+                
+                button.appendChild(textSpan);
+
+                // Suffix status icons
+                const statusIconContainer = document.createElement('div');
+                button.appendChild(statusIconContainer);
+
+                // Styling logic for Immediate Grading Feedback
+                if (chosenAnswer) {
+                    button.disabled = true; // Freeze selection once chosen
+                    
+                    if (opt.key === currentQ.answer) {
+                        // Correct option
+                        button.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                        statusIconContainer.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>`;
+                    } else if (opt.key === chosenAnswer) {
+                        // Incorrectly selected option
+                        button.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                        statusIconContainer.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>`;
+                    } else {
+                        // Standard neutral block
+                        button.classList.add('bg-slate-50', 'border-slate-200', 'opacity-60');
+                    }
+                } else {
+                    // Default state
+                    button.classList.add('bg-white', 'border-slate-200', 'hover:border-slate-400', 'hover:bg-slate-50/50');
+                    button.onclick = () => selectOption(opt.key);
+                }
+
+                optContainer.appendChild(button);
+            });
+
+            // Explanatory Insights Rendering
+            const expContainer = document.getElementById('explanation-container');
+            if (chosenAnswer) {
+                expContainer.classList.remove('hidden');
+                
+                // Explanatory Icon Sync
+                const expIcon = document.getElementById('explanation-icon');
+                const isCorrect = chosenAnswer === currentQ.answer;
+                if (isCorrect) {
+                    expIcon.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i>`;
+                    document.getElementById('explanation-title').className = "font-black text-sm text-emerald-800";
+                    document.getElementById('explanation-title').innerText = "Excellent Work! Correct Answer Confirmed";
+                } else {
+                    expIcon.innerHTML = `<i class="fa-solid fa-circle-exclamation text-rose-600"></i>`;
+                    document.getElementById('explanation-title').className = "font-black text-sm text-rose-800";
+                    document.getElementById('explanation-title').innerText = "Incorrect Choice. Let's Learn Why:";
+                }
+
+                document.getElementById('explanation-en').innerText = currentQ.explain_en;
+                document.getElementById('explanation-am').innerText = currentQ.explain_am;
+            } else {
+                expContainer.classList.add('hidden');
+            }
+
+            // Button controls state sync
+            document.getElementById('back-btn').disabled = examState.activeIndex === 0;
+            
+            const isLast = examState.activeIndex === rawQuestionData.length - 1;
+            if (isLast) {
+                document.getElementById('next-btn').classList.add('hidden');
+                document.getElementById('submit-exam-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('next-btn').classList.remove('hidden');
+                document.getElementById('submit-exam-btn').classList.add('hidden');
+            }
+
+            // Sync visual statuses on map
+            syncNavigationSidebarMap();
+        }
+
+        // Return a human-friendly subcategory context
+        function getExerciseSubtitle(ex) {
+            if (ex.includes("1")) return "Conversation & Greetings (Obseen & Barsiisaa)";
+            if (ex.includes("2")) return "Sentence Construction & Vocabulary";
+            if (ex.includes("3")) return "Grammar - Singular vs Plural (Qeenxee fi Baay'ina)";
+            if (ex.includes("4")) return "Orthography & Glottal Stop (Hudhaa)";
+            if (ex.includes("5")) return "Possessive Pronouns (Maqalee Walqabsiisaa)";
+            if (ex.includes("6")) return "Subject-Verb Matching (Bamaqaalee fi Himoota)";
+            if (ex.includes("7")) return "Associations & Word Conceptual Networks";
+            if (ex.includes("8")) return "Syllable Segmentation (Jechoota Qoqqqooduun)";
+            return "Standard Assessment";
+        }
+
+        // On selecting an option
+        function selectOption(key) {
+            const currentQ = rawQuestionData[examState.activeIndex];
+            examState.answers[currentQ.id] = key;
+            
+            // Remove from skipped list if answered
+            delete examState.skipped[currentQ.id];
+
+            // Re-render immediately to trigger instant feedback
+            renderActiveQuestion();
+
+            // Speak brief audio feedback or answer
+            readAnswerFeedback(key === currentQ.answer);
+        }
+
+        function readAnswerFeedback(isCorrect) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            
+            const text = isCorrect ? "Correct answer!" : "Incorrect option selected.";
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (examState.britishVoice) utterance.voice = examState.britishVoice;
+            utterance.rate = 1.1;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Skip/Forward Controller
+        function skipQuestion() {
+            const currentQ = rawQuestionData[examState.activeIndex];
+            if (!examState.answers[currentQ.id]) {
+                examState.skipped[currentQ.id] = true;
+            }
+            navigateQuestion(1);
+        }
+
+        // Standard navigation
+        function navigateQuestion(direction) {
+            const target = examState.activeIndex + direction;
+            if (target >= 0 && target < rawQuestionData.length) {
+                examState.activeIndex = target;
+                renderActiveQuestion();
+            }
+        }
+
+        // Direct Jumps from map sidebar
+        function jumpToQuestion(idx) {
+            if (idx >= 0 && idx < rawQuestionData.length) {
+                examState.activeIndex = idx;
+                renderActiveQuestion();
+            }
+        }
+
+        // Sync and refresh the visual status of all map sidebar elements
+        function syncNavigationSidebarMap() {
+            let answered = 0;
+            let skipped = 0;
+
+            rawQuestionData.forEach((q, idx) => {
+                const btn = document.getElementById(`nav-btn-${q.id}`);
+                if (!btn) return;
+
+                // Strip old classes
+                btn.className = "h-8 text-xs font-bold rounded-lg transition-all flex items-center justify-center border";
+
+                const isCurrent = idx === examState.activeIndex;
+                const isAnswered = !!examState.answers[q.id];
+                const isSkipped = !!examState.skipped[q.id];
+
+                if (isAnswered) answered++;
+                if (isSkipped) skipped++;
+
+                if (isCurrent) {
+                    btn.classList.add('border-slate-800', 'bg-slate-800', 'text-white', 'ring-2', 'ring-slate-800/20');
+                } else if (isAnswered) {
+                    // Check if answered correct vs incorrect for color mapping
+                    const correct = examState.answers[q.id] === q.answer;
+                    if (correct) {
+                        btn.classList.add('border-emerald-200', 'bg-emerald-500', 'text-white');
+                    } else {
+                        btn.classList.add('border-rose-200', 'bg-rose-500', 'text-white');
+                    }
+                } else if (isSkipped) {
+                    btn.classList.add('border-amber-200', 'bg-amber-100', 'text-amber-700');
+                } else {
+                    btn.classList.add('border-slate-200', 'bg-white', 'text-slate-500', 'hover:bg-slate-50');
+                }
+            });
+
+            document.getElementById('answered-counter').innerText = `${answered}/70`;
+            document.getElementById('skipped-counter').innerText = `${skipped}/70`;
+        }
+
+        // Speak the Active Question Out Loud using SpeechSynthesis (British accent)
+        function readActiveQuestion() {
+            if (!('speechSynthesis' in window)) {
+                console.warn('Speech synthesis not supported in this browser environment.');
+                return;
+            }
+
+            window.speechSynthesis.cancel(); // Stop any active speech
+
+            const currentQ = rawQuestionData[examState.activeIndex];
+            
+            // Format spoken output. Replace dashes to read smoothly.
+            let cleanOromooText = currentQ.oromoo.replace(/______/g, "blank space");
+            
+            const speechText = `Question ${currentQ.id}. ${cleanOromooText}`;
+            const utterance = new SpeechSynthesisUtterance(speechText);
+            
+            // Adjust to the desired Golden British Voice & custom pace
+            const voiceSelect = document.getElementById('narrator-voice');
+            if (voiceSelect && voiceSelect.value !== 'none') {
+                const voices = window.speechSynthesis.getVoices();
+                const matched = voices.find(v => v.name === voiceSelect.value);
+                if (matched) utterance.voice = matched;
+            } else if (examState.britishVoice) {
+                utterance.voice = examState.britishVoice;
+            }
+
+            const speedEl = document.getElementById('narrator-speed');
+            if (speedEl) {
+                utterance.rate = parseFloat(speedEl.value);
+            } else {
+                utterance.rate = 0.95;
+            }
+
+            utterance.pitch = 1.05; // Slightly raised pitch for clarity
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Trigger submit confirmation modal overlay
+        function triggerSubmitConfirmation() {
+            document.getElementById('submit-confirm-modal').classList.remove('hidden');
+        }
+
+        function dismissSubmitModal() {
+            document.getElementById('submit-confirm-modal').classList.add('hidden');
+        }
+
+        // Exterminate exam state and jump to final scores screen
+        function submitExamination() {
+            clearInterval(examState.timerInterval);
+            examState.examFinished = true;
+            dismissSubmitModal();
+
+            // Transition UI views
+            document.getElementById('quiz-stage').classList.add('hidden');
+            document.getElementById('timer-container').classList.add('hidden');
+            document.getElementById('results-stage').classList.remove('hidden');
+
+            // Grade the assessment
+            let totalCorrect = 0;
+            rawQuestionData.forEach(q => {
+                if (examState.answers[q.id] === q.answer) {
+                    totalCorrect++;
+                }
+            });
+
+            const scorePercent = Math.round((totalCorrect / rawQuestionData.length) * 100);
+            
+            // Render basic metric data
+            document.getElementById('result-score-percent').innerText = `${scorePercent}%`;
+            document.getElementById('result-raw-score').innerText = `Parsed ${totalCorrect} of 70 correct`;
+            
+            const timeElapsedSecs = 3600 - examState.timeRemaining;
+            const elapsedMins = Math.floor(timeElapsedSecs / 60);
+            const elapsedSecs = timeElapsedSecs % 60;
+            document.getElementById('result-time-taken').innerText = `${elapsedMins}m ${elapsedSecs}s`;
+
+            document.getElementById('result-student-name').innerText = examState.studentName;
+            document.getElementById('result-student-id').innerText = examState.studentId;
+            
+            const unresolvedCount = 70 - Object.keys(examState.answers).length;
+            document.getElementById('result-skipped-count').innerText = unresolvedCount;
+
+            // Render detailed performance review cards
+            renderPerformanceReviewCards();
+        }
+
+        // Dynamic results directory generator
+        function renderPerformanceReviewCards() {
+            const container = document.getElementById('performance-directory-container');
+            container.innerHTML = '';
+
+            rawQuestionData.forEach(q => {
+                const chosen = examState.answers[q.id];
+                const isCorrect = chosen === q.answer;
+
+                const card = document.createElement('div');
+                card.className = "performance-item border rounded-2xl p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 transition-all";
+                card.dataset.status = isCorrect ? "correct" : "incorrect";
+
+                // Visual Styling
+                if (isCorrect) {
+                    card.classList.add('bg-emerald-50/35', 'border-emerald-100');
+                } else {
+                    card.classList.add('bg-rose-50/35', 'border-rose-100');
+                }
+
+                // Left Panel details
+                const detailPanel = document.createElement('div');
+                detailPanel.className = "space-y-1.5 flex-grow";
+                
+                const badgeLine = document.createElement('div');
+                badgeLine.className = "flex items-center gap-2 flex-wrap";
+
+                const exerciseBadge = document.createElement('span');
+                exerciseBadge.className = "bg-slate-100 text-slate-600 text-[10px] font-extrabold px-2.5 py-1 rounded-full";
+                exerciseBadge.innerText = q.exercise;
+                badgeLine.appendChild(exerciseBadge);
+
+                const qNumberBadge = document.createElement('span');
+                qNumberBadge.className = "text-[10px] font-bold text-slate-400";
+                qNumberBadge.innerText = `Question ${q.id}`;
+                badgeLine.appendChild(qNumberBadge);
+
+                detailPanel.appendChild(badgeLine);
+
+                const textOromoo = document.createElement('p');
+                textOromoo.className = "text-sm font-bold text-slate-800 mt-1";
+                textOromoo.innerText = q.oromoo;
+                detailPanel.appendChild(textOromoo);
+
+                const textAmharic = document.createElement('p');
+                textAmharic.className = "text-xs text-slate-400 italic";
+                textAmharic.innerText = q.amharic;
+                detailPanel.appendChild(textAmharic);
+
+                // Highlight Correct answer
+                const correctOptObject = q.options.find(o => o.key === q.answer);
+                const answerSummary = document.createElement('p');
+                answerSummary.className = "text-xs font-semibold text-slate-600 mt-2";
+                answerSummary.innerHTML = `Correct Choice: <span class="text-emerald-700 font-extrabold">${q.answer} - ${correctOptObject.text}</span>`;
+                detailPanel.appendChild(answerSummary);
+
+                card.appendChild(detailPanel);
+
+                // Right Panel Status Indicators
+                const statusBlock = document.createElement('div');
+                statusBlock.className = "shrink-0 flex items-center gap-2.5";
+
+                if (isCorrect) {
+                    statusBlock.innerHTML = `
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1.5 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-circle-check"></i> Correct
+                        </span>
+                    `;
+                } else {
+                    const statusText = chosen ? `Chose ${chosen}` : 'Skipped';
+                    statusBlock.innerHTML = `
+                        <span class="text-xs font-bold text-rose-700 bg-rose-100 px-3 py-1.5 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-circle-xmark"></i> ${statusText}
+                        </span>
+                    `;
+                }
+
+                card.appendChild(statusBlock);
+                container.appendChild(card);
+            });
+        }
+
+        // Filters performance elements dynamically based on category
+        function filterPerformanceReview(filter) {
+            // Update active states of button
+            const buttons = document.querySelectorAll('[onclick^="filterPerformanceReview"]');
+            buttons.forEach(btn => btn.classList.remove('active', 'ring-2', 'ring-slate-900/10'));
+
+            // Find clicked button
+            const eventSource = window.event.target;
+            eventSource.classList.add('active', 'ring-2', 'ring-slate-900/10');
+
+            const items = document.querySelectorAll('.performance-item');
+            items.forEach(item => {
+                if (filter === 'all') {
+                    item.classList.remove('hidden');
+                } else if (filter === 'correct') {
+                    if (item.dataset.status === 'correct') {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                } else if (filter === 'incorrect') {
+                    if (item.dataset.status === 'incorrect') {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        // Triggers direct secure user feedback via institutional email channels
+        function sendExamsScoreEmail() {
+            const emailRecipient = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`Afaan Oromoo Quiz Results: ${examState.studentName} (${examState.studentId})`);
+
+            // Compute metrics
+            let totalCorrect = 0;
+            let questionsReportStr = "";
+
+            rawQuestionData.forEach(q => {
+                const chosen = examState.answers[q.id];
+                const isCorrect = chosen === q.answer;
+                if (isCorrect) totalCorrect++;
+
+                const chosenStr = chosen ? chosen : "SKIPPED/UNANSWERED";
+                questionsReportStr += `Question ${q.id}: Chosen: [${chosenStr}] | Correct: [${q.answer}] -> ${isCorrect ? 'SUCCESS' : 'FAILURE'}\n`;
+            });
+
+            const scorePercent = Math.round((totalCorrect / rawQuestionData.length) * 100);
+            const timeElapsedSecs = 3600 - examState.timeRemaining;
+            const elapsedMins = Math.floor(timeElapsedSecs / 60);
+            const elapsedSecs = timeElapsedSecs % 60;
+
+            let bodyContent = `AFAAN OROMOO WORKBOOK ASSESSMENT REPORT\n`;
+            bodyContent += `==========================================\n\n`;
+            bodyContent += `STUDENT INFORMATION:\n`;
+            bodyContent += `--------------------\n`;
+            bodyContent += `Full Name: ${examState.studentName}\n`;
+            bodyContent += `Student ID: ${examState.studentId}\n\n`;
+            bodyContent += `PERFORMANCE METRICS:\n`;
+            bodyContent += `--------------------\n`;
+            bodyContent += `Grade Score: ${scorePercent}%\n`;
+            bodyContent += `Raw Correct: ${totalCorrect} of 70\n`;
+            bodyContent += `Time Duration: ${elapsedMins} minutes and ${elapsedSecs} seconds\n\n`;
+            bodyContent += `EXHAUSTIVE ANSWERS BREAKDOWN:\n`;
+            bodyContent += `-----------------------------\n`;
+            bodyContent += questionsReportStr + `\n`;
+            bodyContent += `==========================================\n`;
+            bodyContent += `Automated Transcript Generated via Afaan Oromoo Interactive Engine.`;
+
+            const body = encodeURIComponent(bodyContent);
+            
+            // Construct direct standard mailto anchor transfer
+            window.location.href = `mailto:${emailRecipient}?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>
